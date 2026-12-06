@@ -39,6 +39,42 @@
         "sem internet"
       ],
       "atualizadoEm": "2026-09-27T02:47:31.368Z"
+    },
+    {
+      "id": "kb-sobre-o-assistente",
+      "app": "*",
+      "categoria": "duvida",
+      "titulo": {
+        "pt": "Sobre o assistente: que IA ele usa",
+        "en": "About the assistant: which AI it uses",
+        "es": "Sobre el asistente: qué IA usa"
+      },
+      "texto": {
+        "pt": "O AssistONE ajuda primeiro com o que o próprio app já tem: busca, artigos e passo a passo. Quando você toca em \"Perguntar ao assistente\", a pergunta vai para uma inteligência artificial gratuita escolhida pela SolverONE, sempre pelo porteiro da plataforma (solverone-ia), que guarda as chaves e conta o uso. Hoje é o ERNIE 5.5 Flash, com o Gemma 4 de reserva; isso pode mudar. Só usamos empresas que se comprometem a não guardar as perguntas nem treinar a IA com elas. O que ele sabe: como o app funciona, onde fica cada tela e os artigos desta ajuda. O que ele não sabe: os seus dados (lançamentos, saldos, documentos). Ele não lê o que está na sua tela e pode errar, então confira o que for importante. Cuidado: não escreva senha, PIN, dados de cartão nem números de documentos na pergunta. Você vê as suas conversas dos últimos 7 dias.",
+        "en": "AssistONE first helps with what the app already has: search, articles and step-by-step guides. When you tap \"Ask the assistant\", your question goes to a free artificial intelligence chosen by SolverONE, always through the platform's gateway (solverone-ia), which keeps the keys and counts usage. Today it is ERNIE 5.5 Flash, with Gemma 4 as a backup; this may change. We only use companies that commit to not storing your questions or training the AI on them. What it knows: how the app works, where each screen is and the articles in this help. What it does not know: your data (entries, balances, documents). It does not read what is on your screen and it can be wrong, so double-check anything important. Please do not type passwords, PINs, card details or document numbers in your question. You can see your conversations from the last 7 days.",
+        "es": "AssistONE ayuda primero con lo que la app ya tiene: búsqueda, artículos y guías paso a paso. Cuando tocas \"Preguntar al asistente\", tu pregunta va a una inteligencia artificial gratuita elegida por SolverONE, siempre a través del portero de la plataforma (solverone-ia), que guarda las claves y cuenta el uso. Hoy es ERNIE 5.5 Flash, con Gemma 4 de reserva; esto puede cambiar. Solo usamos empresas que se comprometen a no guardar tus preguntas ni entrenar la IA con ellas. Lo que sabe: cómo funciona la app, dónde está cada pantalla y los artículos de esta ayuda. Lo que no sabe: tus datos (movimientos, saldos, documentos). No lee lo que hay en tu pantalla y puede equivocarse, así que comprueba lo importante. No escribas contraseñas, PIN, datos de tarjeta ni números de documentos en tu pregunta. Ves tus conversaciones de los últimos 7 días."
+      },
+      "palavras": [
+        "assistente",
+        "assistone",
+        "que ia",
+        "inteligencia artificial",
+        "ia",
+        "modelo",
+        "ernie",
+        "gemma",
+        "chatgpt",
+        "privacidade",
+        "meus dados",
+        "assistant",
+        "which ai",
+        "artificial intelligence",
+        "privacy",
+        "asistente",
+        "qué ia",
+        "privacidad"
+      ],
+      "atualizadoEm": "2026-12-06T23:30:00.000Z"
     }
   ]
 }
