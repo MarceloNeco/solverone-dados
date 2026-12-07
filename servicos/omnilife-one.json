@@ -1,7 +1,7 @@
 {
   "formato": 2,
-  "geradoEm": "2026-10-10T02:22:51.435Z",
-  "geradoPor": "RootifyONE 0.12.0",
+  "geradoEm": "2026-12-07T13:45:05.618Z",
+  "geradoPor": "RootifyONE 0.18.38",
   "app": "omnilife-one",
   "planos": [
     {
@@ -215,6 +215,36 @@
         "pt": "Mensagens agendadas automáticas não estão disponíveis para visitantes. Crie uma conta grátis para usar.",
         "en": "Automatic scheduled messages are not available to visitors. Create a free account to use them."
       }
+    },
+    {
+      "id": "veiculos",
+      "nome": {
+        "pt": "🚗 Veículos (carro, seguro e revisão)",
+        "en": "🚗 Vehicles (car, insurance and service)"
+      },
+      "descricao": null,
+      "planos": [
+        "*"
+      ],
+      "nivel": "visitante",
+      "visivel": "bloqueado",
+      "degustacao": null,
+      "mensagem": null
+    },
+    {
+      "id": "veiculos.vida",
+      "nome": {
+        "pt": "🔧 Vida do carro",
+        "en": "🔧 Car history"
+      },
+      "descricao": null,
+      "planos": [
+        "*"
+      ],
+      "nivel": "visitante",
+      "visivel": "bloqueado",
+      "degustacao": null,
+      "mensagem": null
     }
   ]
 }
