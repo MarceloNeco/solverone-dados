@@ -1,7 +1,7 @@
 {
   "formato": 1,
-  "geradoEm": "2026-10-10T02:22:51.435Z",
-  "geradoPor": "RootifyONE 0.12.0",
+  "geradoEm": "2026-12-07T13:45:05.618Z",
+  "geradoPor": "RootifyONE 0.18.38",
   "app": "omnilife-one",
   "recursos": {
     "vigilante": {
@@ -10,6 +10,22 @@
       "nome": {
         "pt": "Modo Vigilante (câmera)",
         "en": "Watch mode (camera)"
+      }
+    },
+    "veiculos": {
+      "ligado": true,
+      "desde": "2.22.0",
+      "nome": {
+        "pt": "🚗 Veículos (carro, seguro e revisão)",
+        "en": "🚗 Vehicles (car, insurance and service)"
+      }
+    },
+    "veiculos.vida": {
+      "ligado": true,
+      "desde": "2.22.0",
+      "nome": {
+        "pt": "🔧 Vida do carro",
+        "en": "🔧 Car history"
       }
     }
   },
