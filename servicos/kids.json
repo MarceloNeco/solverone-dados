@@ -1,0 +1,125 @@
+{
+  "formato": 2,
+  "geradoEm": "2026-12-07T13:45:05.618Z",
+  "geradoPor": "RootifyONE 0.18.38",
+  "app": "kids",
+  "planos": [
+    {
+      "id": "visitante",
+      "nome": {
+        "pt": "Visitante",
+        "en": "Visitor"
+      },
+      "ordem": 1
+    },
+    {
+      "id": "membro",
+      "nome": {
+        "pt": "Membro",
+        "en": "Member"
+      },
+      "ordem": 2
+    },
+    {
+      "id": "premium",
+      "nome": {
+        "pt": "Premium",
+        "en": "Premium"
+      },
+      "ordem": 3
+    },
+    {
+      "id": "familia",
+      "nome": {
+        "pt": "Família",
+        "en": "Family"
+      },
+      "ordem": 4
+    },
+    {
+      "id": "profissional",
+      "nome": {
+        "pt": "Profissional",
+        "en": "Professional"
+      },
+      "ordem": 5
+    }
+  ],
+  "servicos": [
+    {
+      "id": "ia",
+      "nome": {
+        "pt": "Perguntar à IA",
+        "en": "Ask the AI"
+      },
+      "descricao": null,
+      "planos": [
+        "*"
+      ],
+      "nivel": "visitante",
+      "visivel": "bloqueado",
+      "degustacao": null,
+      "mensagem": null
+    },
+    {
+      "id": "ocr",
+      "nome": {
+        "pt": "Ler texto de foto (OCR)",
+        "en": "Read text from photo (OCR)"
+      },
+      "descricao": null,
+      "planos": [
+        "*"
+      ],
+      "nivel": "visitante",
+      "visivel": "bloqueado",
+      "degustacao": null,
+      "mensagem": null
+    },
+    {
+      "id": "nuvem",
+      "nome": {
+        "pt": "Cópia no Google Drive / OneDrive",
+        "en": "Copy to Google Drive / OneDrive"
+      },
+      "descricao": null,
+      "planos": [
+        "*"
+      ],
+      "nivel": "visitante",
+      "visivel": "bloqueado",
+      "degustacao": null,
+      "mensagem": null
+    },
+    {
+      "id": "voz",
+      "nome": {
+        "pt": "Leitura em voz alta",
+        "en": "Read aloud"
+      },
+      "descricao": null,
+      "planos": [
+        "*"
+      ],
+      "nivel": "visitante",
+      "visivel": "bloqueado",
+      "degustacao": null,
+      "mensagem": null
+    },
+    {
+      "id": "notificacoes",
+      "nome": {
+        "pt": "Avisos e lembretes",
+        "en": "Alerts and reminders"
+      },
+      "descricao": null,
+      "planos": [
+        "*"
+      ],
+      "nivel": "visitante",
+      "visivel": "bloqueado",
+      "degustacao": null,
+      "mensagem": null
+    }
+  ]
+}
