@@ -1,7 +1,7 @@
 {
   "formato": 1,
-  "geradoEm": "2026-10-31T05:48:39.052Z",
-  "geradoPor": "RootifyONE 0.18.5",
+  "geradoEm": "2026-12-07T13:45:05.618Z",
+  "geradoPor": "RootifyONE 0.18.38",
   "apps": [
     {
       "id": "portal",
@@ -221,6 +221,23 @@
       "descricao": {
         "pt": "Homeschooling complementar: alfabetização (inspirada no GraphoGame), matemática, inglês, música, história… por idade e dificuldade, com login da criança controlado pelo responsável.",
         "en": "Complementary homeschooling: literacy (inspired by GraphoGame), maths, English, music, history… by age and difficulty, with a child login controlled by the guardian."
+      },
+      "interno": false
+    },
+    {
+      "id": "kids",
+      "nome": {
+        "pt": "Bolinho de Chuva",
+        "en": "Rain Dumpling"
+      },
+      "url": "https://solverone.com.br/kids/",
+      "estado": "beta",
+      "versaoMinima": "",
+      "cor": "#c6ff3d",
+      "glifo": "🧁",
+      "descricao": {
+        "pt": "Brincadeiras para criança e família: a estante e todos os jogos (um interruptor por jogo)",
+        "en": "Games for kids and families: the shelf and every game (one switch per game)"
       },
       "interno": false
     }
