@@ -1,0 +1,17 @@
+{
+  "formato": 1,
+  "geradoEm": "2026-12-07T13:45:05.618Z",
+  "geradoPor": "RootifyONE 0.18.38",
+  "app": "radar-judicial",
+  "recursos": {
+    "assistone": {
+      "ligado": true,
+      "desde": "",
+      "nome": {
+        "pt": "AssistONE",
+        "en": "AssistONE"
+      }
+    }
+  },
+  "comportamentos": {}
+}
