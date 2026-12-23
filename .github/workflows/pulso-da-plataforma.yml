@@ -1,0 +1,130 @@
+# Pulso da plataforma: bancos sempre acordados (fonte 1, casa pública)
+# Ficha (mestre): solverone-app/docs/specs/pulso-da-plataforma.md, regra RN-14. Este robô é o mesmo do solverone-app
+# (.github/workflows/pulso-da-plataforma.yml de lá), com outra agenda. Mora também aqui porque este repositório é
+# público e os robôs de repositório público não gastam os 2.000 minutos grátis da conta: em 12/Dez/2026 os minutos
+# acabaram e o GitHub recusou por 12 dias todo robô de repositório privado, o do Pulso inclusive.
+# - A cada 4 horas, fora de fase com o robô do solverone-app (lá: minuto 13 das horas 0, 4, 8...; aqui: minuto 43 das
+#   horas 2, 6, 10...), dá uma RAJADA em cada banco de pulso/bancos.json: 10 requisições com 2 s de intervalo,
+#   alternando escrita (POST rpc/<prefixo>_dar_pulso) e leitura (GET rpc/<prefixo>_pulso_estado).
+# - pulso/bancos.json daqui é CÓPIA da lista do solverone-app; pulso/bancos.sha256 diz que as duas são a mesma.
+#   Não mude só aqui. Conferir: node teste/pulso.js.
+# - Só chave PÚBLICA (sb_publishable_...) e endereço https://<ref>.supabase.co. Nenhum segredo cadastrado; nada vence.
+#   Só o GITHUB_TOKEN automático, para ler este repositório. Roda só por agenda ou à mão, nunca por push ou pedido
+#   de mudança.
+# - Um banco fica vermelho (e o GitHub manda e-mail) só quando NENHUM POST dele respondeu 200: é o sinal de projeto
+#   pausado ou função sumida. Religar é no painel: supabase.com → projeto → Restore project. GET 404 = a função de
+#   estado ainda não existe nesse projeto (aviso amarelo, não falha).
+# - Limite conhecido: o GitHub desliga robô agendado de repositório público depois de 60 dias sem atividade no
+#   repositório. Por isso a casa do solverone-app continua: as duas param por motivos diferentes.
+# - Rodar na hora: aba Actions → "Pulso da plataforma" → Run workflow.
+name: Pulso da plataforma
+
+on:
+  schedule:
+    - cron: '43 2-22/4 * * *'   # 6x por dia: 02h43, 06h43, 10h43, 14h43, 18h43 e 22h43 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pulso-da-plataforma
+  cancel-in-progress: false
+
+jobs:
+  pulso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: pulso/bancos.json
+          sparse-checkout-cone-mode: false
+
+      - name: Rajada de pulsos em cada banco
+        env:
+          RAJADA: 10      # requisições por banco (metade POST, metade GET)
+          INTERVALO: 2    # segundos entre uma e outra
+        run: |
+          set -u
+          LISTA=pulso/bancos.json
+          RESUMO="${GITHUB_STEP_SUMMARY:-/dev/null}"
+          METADE=$((RAJADA / 2))
+          FALHOU=""
+          {
+            echo "### Pulso da plataforma"
+            echo ""
+            echo "| Banco | POST 200 | GET 200 | Hoje | Dias sem pulso | Último pulso |"
+            echo "|---|---|---|---|---|---|"
+          } >> "$RESUMO"
+          TOTAL=$(jq '.bancos | length' "$LISTA")
+          for i in $(seq 0 $((TOTAL - 1))); do
+            NOME=$(jq -r ".bancos[$i].nome" "$LISTA")
+            URL=$(jq -r ".bancos[$i].url" "$LISTA")
+            CHAVE=$(jq -r ".bancos[$i].chave" "$LISTA")
+            PREFIXO=$(jq -r ".bancos[$i].prefixo" "$LISTA")
+            case "$CHAVE" in
+              sb_publishable_*) ;;
+              *) echo "::error::Banco $NOME: só a chave pública (sb_publishable_...) é aceita."
+                 echo "| $NOME | - | - | - | - | chave recusada |" >> "$RESUMO"
+                 FALHOU="$FALHOU $NOME"; continue;;
+            esac
+            if ! [[ "$URL" =~ ^https://[a-z0-9]+\.supabase\.co$ ]]; then
+              echo "::error::Banco $NOME: endereço inválido (tem de ser https://<ref>.supabase.co)."
+              echo "| $NOME | - | - | - | - | endereço inválido |" >> "$RESUMO"
+              FALHOU="$FALHOU $NOME"; continue
+            fi
+            POST_OK=0; GET_OK=0; GET_404=0; ESTADO=""
+            for n in $(seq 1 "$RAJADA"); do
+              rm -f resposta.json
+              if [ $((n % 2)) = 1 ]; then
+                CODIGO=$(curl -sS -o resposta.json -w '%{http_code}' --connect-timeout 5 --max-time 10 \
+                  -X POST "$URL/rest/v1/rpc/${PREFIXO}_dar_pulso" \
+                  -H "apikey: $CHAVE" -H "Content-Type: application/json" \
+                  -d '{"p_origem":"agendado"}')
+                CODIGO=${CODIGO:-000}
+                if [ "$CODIGO" = "200" ]; then
+                  POST_OK=$((POST_OK + 1))
+                else
+                  echo "$NOME, POST $n: HTTP $CODIGO $(head -c 200 resposta.json 2>/dev/null || true)"
+                fi
+              else
+                CODIGO=$(curl -sS -o resposta.json -w '%{http_code}' --connect-timeout 5 --max-time 10 \
+                  "$URL/rest/v1/rpc/${PREFIXO}_pulso_estado" -H "apikey: $CHAVE")
+                CODIGO=${CODIGO:-000}
+                if [ "$CODIGO" = "200" ]; then
+                  GET_OK=$((GET_OK + 1)); ESTADO=$(cat resposta.json)
+                elif [ "$CODIGO" = "404" ]; then
+                  GET_404=$((GET_404 + 1))
+                else
+                  echo "$NOME, GET $n: HTTP $CODIGO $(head -c 200 resposta.json 2>/dev/null || true)"
+                fi
+              fi
+              if [ "$n" -lt "$RAJADA" ]; then sleep "$INTERVALO"; fi
+            done
+            HOJE="-"; DIAS="-"; ULTIMO="-"
+            if [ -n "$ESTADO" ]; then
+              HOJE=$(printf '%s' "$ESTADO" | jq -r 'if has("hoje") then .hoje else "-" end' 2>/dev/null || echo "-")
+              DIAS=$(printf '%s' "$ESTADO" | jq -r 'if has("dias_sem_pulso") then .dias_sem_pulso else "-" end' 2>/dev/null || echo "-")
+              ULTIMO=$(printf '%s' "$ESTADO" | jq -r 'if has("ultimo") then .ultimo else "-" end' 2>/dev/null | cut -c1-16)
+              ULTIMO=${ULTIMO:-"-"}
+            fi
+            NOTA=""
+            if [ "$GET_404" -gt 0 ]; then
+              NOTA=" (sem ${PREFIXO}_pulso_estado)"
+              echo "::warning::Banco $NOME: GET ${PREFIXO}_pulso_estado respondeu 404 em $GET_404 chamada(s): a função de estado ainda não existe nesse projeto."
+            fi
+            echo "| $NOME | $POST_OK/$METADE | $GET_OK/$METADE$NOTA | $HOJE | $DIAS | $ULTIMO |" >> "$RESUMO"
+            if [ "$POST_OK" = "0" ]; then
+              echo "::error::Banco $NOME: nenhum POST respondeu 200. Se o projeto estiver pausado, religue em supabase.com → projeto → Restore project."
+              FALHOU="$FALHOU $NOME"
+            elif [ "$POST_OK" -lt "$METADE" ] || [ $((GET_OK + GET_404)) -lt "$METADE" ]; then
+              echo "::warning::Banco $NOME: $POST_OK de $METADE POST e $GET_OK de $METADE GET responderam 200."
+            else
+              echo "Pulso dado em $NOME: $POST_OK POST e $GET_OK GET com 200; hoje $HOJE, dias sem pulso $DIAS."
+            fi
+          done
+          if [ -n "$FALHOU" ]; then
+            echo "::error::Sem pulso em:$FALHOU"
+            exit 1
+          fi

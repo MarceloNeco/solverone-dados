@@ -1,0 +1,17 @@
+{
+  "nota": "CÓPIA pública da lista de bancos do Pulso da plataforma. A lista mestre é solverone-app/pulso/bancos.json (ficha: solverone-app/docs/specs/pulso-da-plataforma.md, RN-14). Não mude só aqui: copie de lá bancos.json e bancos.sha256 juntos; node teste/pulso.js confere. Só chave PÚBLICA sb_publishable_ (a mesma que vai no config.js de todo app).",
+  "bancos": [
+    {
+      "nome": "solverone-app",
+      "url": "https://qvdvkqydhnadhewcidia.supabase.co",
+      "chave": "sb_publishable_oRJmeUwlBbOP_HoOXf0xLw_4O8v43EA",
+      "prefixo": "sol"
+    },
+    {
+      "nome": "roadmap-one",
+      "url": "https://fgrikzcazxvmvzvmiafu.supabase.co",
+      "chave": "sb_publishable_G0rOrr_PgUaprot_gMR5ng_LYGU6y_w",
+      "prefixo": "road"
+    }
+  ]
+}
