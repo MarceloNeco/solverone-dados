@@ -152,9 +152,28 @@ function autoteste() {
     ['workflow sem recusa de endereço reprova', () => conferirWorkflow(YML_BOM.replace('=~ ^https://[a-z0-9]+\\.supabase\\.co$', '=~ ^https://')), 1],
     ['workflow com permissão de escrita reprova', () => conferirWorkflow(YML_BOM.replace('  contents: read\n', '  contents: read\n  actions: write\n')), 1],
     ['workflow disparado por pedido de mudança reprova', () => conferirWorkflow(YML_BOM.replace('  workflow_dispatch:\n', '  workflow_dispatch:\n  pull_request:\n')), 1],
-    ['workflow que cancela a execução anterior reprova', () => conferirWorkflow(YML_BOM.replace('cancel-in-progress: false', 'cancel-in-progress: true')), 1]
+    ['workflow que cancela a execução anterior reprova', () => conferirWorkflow(YML_BOM.replace('cancel-in-progress: false', 'cancel-in-progress: true')), 1],
+    /* achados da revisão independente de 23/Dez/2026: cada um vira guarda */
+    ['chave secreta escondida na "nota" reprova', () => conferirBancos(J(Object.assign({ nota: 'ver sb_secret_FALSO123' }, bom))), 1],
+    ['campo a mais num banco reprova', () => conferirBancos(troca(1, 'service_key', 'qualquer')), 1],
+    ['chave pública a mais escondida na "nota" reprova', () => conferirBancos(J(Object.assign({ nota: 'sb_publishable_ZZZZZZZZZZZZ' }, bom))), 1],
+    ['campo a mais no topo da lista reprova', () => conferirBancos(J(Object.assign({ extra: 1 }, bom))), 1],
+    ['permissão maior dentro do job reprova', () => conferirWorkflow(YML_BOM.replace('    timeout-minutes: 5\n', '    timeout-minutes: 5\n    permissions: write-all\n')), 1],
+    ['permissão a mais depois de um comentário reprova', () => conferirWorkflow(YML_BOM.replace('  contents: read\n', '  contents: read\n# nota\n  actions: write\n')), 1],
+    ['gatilho entre aspas reprova', () => conferirWorkflow(YML_BOM.replace('  workflow_dispatch:\n', '  workflow_dispatch:\n  "push":\n')), 1],
+    ['gatilho fork reprova', () => conferirWorkflow(YML_BOM.replace('  workflow_dispatch:\n', '  workflow_dispatch:\n  fork:\n')), 1],
+    ['gatilho watch reprova', () => conferirWorkflow(YML_BOM.replace('  workflow_dispatch:\n', '  workflow_dispatch:\n  watch:\n')), 1],
+    ['segunda agenda (a cada minuto) reprova', () => conferirWorkflow(YML_BOM.replace("    - cron: '43 2-22/4 * * *'\n", "    - cron: '43 2-22/4 * * *'\n    - cron: '* * * * *'\n")), 1],
+    ['segunda agenda na fase do solverone-app reprova', () => conferirWorkflow(YML_BOM.replace("    - cron: '43 2-22/4 * * *'\n", "    - cron: '43 2-22/4 * * *'\n    - cron: '13 */4 * * *'\n")), 1],
+    ['limite de 5 min só num passo (job com 360) reprova', () => conferirWorkflow(YML_BOM.replace('    timeout-minutes: 5\n', '    timeout-minutes: 360\n').replace('      - run: |\n', '      - timeout-minutes: 5\n        run: |\n')), 1],
+    ['segundo job sem limite reprova', () => conferirWorkflow(YML_BOM + '  outro:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo oi\n'), 1],
+    ['concurrency que cancela dentro do job reprova', () => conferirWorkflow(YML_BOM.replace('    timeout-minutes: 5\n', '    timeout-minutes: 5\n    concurrency:\n      group: x\n      cancel-in-progress: true\n')), 1],
+    ["segredo escrito como secrets['X'] reprova", () => conferirWorkflow(YML_BOM.replace('          curl "$URL', "          echo ${{ secrets['X'] }}\n          curl \"$URL")), 1],
+    ['segredo por toJSON(secrets) reprova', () => conferirWorkflow(YML_BOM.replace('          curl "$URL', '          echo ${{ toJSON(secrets) }}\n          curl "$URL')), 1],
+    ['ação de terceiros reprova', () => conferirWorkflow(YML_BOM.replace('      - uses: actions/checkout@v4\n', '      - uses: actions/checkout@v4\n      - uses: alguem/acao@v1\n')), 1],
+    ['chave de topo a mais (env) reprova', () => conferirWorkflow(YML_BOM.replace('jobs:\n', 'env:\n  X: 1\njobs:\n')), 1]
   ];
-  casos.forEach(([nome, fn, esperado]) => { const r = fn(); if (r.length !== esperado) erros.push(nome + ' (achou ' + r.length + ' erro(s), esperado ' + esperado + ': ' + r.join(' / ') + ')'); });
+  casos.forEach(([nome, fn, reprova]) => { const r = fn(); if ((r.length > 0) !== (reprova > 0)) erros.push(nome + ' (achou ' + r.length + ' erro(s), esperado ' + (reprova ? 'reprovar' : 'passar') + (r.length ? ': ' + r.join(' / ') : '') + ')'); });
   return { total: casos.length, erros };
 }
 
