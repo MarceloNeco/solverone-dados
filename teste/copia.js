@@ -25,7 +25,7 @@ function ok(cond, nome, detalhe) {
 const PREVISTO = `name: Cópia de segurança dos bancos
 on:
   schedule:
-    - cron: '17 17,23 * * *'
+    - cron: '17 18,23 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -82,6 +82,9 @@ try {
   ok(vigia(['', 28]).codigo === 1, 'CA-20 sem resposta: falha');
   ok(vigia('<html>fora do ar</html>').codigo === 1, 'CA-20 resposta que não é o estado: falha');
   ok(vigia('{"ultima":"x","horas":"3"}').codigo === 1, 'CA-20 horas que não é número: falha');
+  r = vigia(estado(-87672));
+  ok(r.codigo === 1 && /::error::.*futuro/.test(r.saida), 'CA-20 marca no futuro (horas negativas): falha', r.saida);
+  ok(vigia(estado(0)).codigo === 0, 'CA-20 há 0 horas: passa');
   ok(vigia('[]').codigo === 1, 'CA-20 lista vazia: falha');
   r = vigia(['', 28], estado(1));
   ok(r.codigo === 0 && r.chamadas.length === 2, 'CA-20 uma falha de rede e depois resposta boa: passa', r.saida);
