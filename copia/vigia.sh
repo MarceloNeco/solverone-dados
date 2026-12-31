@@ -25,5 +25,6 @@ done
 
 [ -n "$HORAS" ] || falha "Cópia de segurança: não consegui saber se está em dia (o banco SolverONE Central não respondeu como esperado)."
 [ "$HORAS" != nunca ] || falha "Cópia de segurança: nunca houve uma rodada completa marcada."
+jq -en --argjson h "$HORAS" '$h >= 0' > /dev/null || falha "Cópia de segurança: a marca está no futuro ($HORAS horas), não dá para confiar nela."
 jq -en --argjson h "$HORAS" --argjson l "$LIMITE" '$h < $l' > /dev/null || falha "Cópia de segurança parada há $HORAS horas."
 echo "Cópia de segurança em dia: última conferência completa há $HORAS hora(s)."

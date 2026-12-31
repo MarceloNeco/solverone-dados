@@ -1,13 +1,13 @@
 # Aviso quando a cópia de segurança dos bancos para.
 # Ficha: solverone-app/docs/specs/copia-de-seguranca.md (RN-13). O programa é copia/vigia.sh: vermelho = a cópia parou ou
 # não deu para saber, e o GitHub manda e-mail ao dono. Mora aqui porque repositório público não gasta os minutos da
-# conta. Os horários (14h17 e 20h17 de Brasília) são depois da última tentativa de cópia do dia (12h).
+# conta. Os horários (15h17 e 20h17 de Brasília) são depois da última tentativa de cópia do dia (a partir das 12h).
 # Rodar na hora: aba Actions, "Cópia de segurança dos bancos", Run workflow. Teste: node teste/copia.js
 name: Cópia de segurança dos bancos
 
 on:
   schedule:
-    - cron: '17 17,23 * * *'
+    - cron: '17 18,23 * * *'
   workflow_dispatch:
 
 permissions:
